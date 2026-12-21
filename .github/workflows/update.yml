@@ -1,0 +1,72 @@
+name: Refresh Facet source
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: facet-source-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch and validate the official Facet IPA
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import hashlib, io, json, os, plistlib, urllib.request, zipfile
+          from pathlib import Path
+          repo = 'huami1314/Facet'
+          path = Path('altsource.json')
+          def fetch(url, api=False):
+              headers = {'User-Agent': 'Facet-LC-Source/1.0'}
+              if api:
+                  headers['Accept'] = 'application/vnd.github+json'
+                  headers['Authorization'] = 'Bearer ' + os.environ['GITHUB_TOKEN']
+              with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=90) as response:
+                  return response.read()
+          release = json.loads(fetch(f'https://api.github.com/repos/{repo}/releases/latest', True))
+          assert not release.get('draft') and not release.get('prerelease'), 'Not a stable public release'
+          assets = [a for a in release['assets'] if a['name'].lower().startswith('facet_') and a['name'].lower().endswith('.ipa')]
+          assert len(assets) == 1, 'Expected one original Facet IPA'
+          asset = assets[0]
+          url = asset['browser_download_url']
+          assert url.startswith(f'https://github.com/{repo}/releases/download/'), 'Unexpected URL'
+          ipa = fetch(url)
+          assert len(ipa) == asset['size'], 'IPA size mismatch'
+          digest = hashlib.sha256(ipa).hexdigest()
+          assert not asset.get('digest') or asset['digest'] == 'sha256:' + digest, 'Checksum mismatch'
+          with zipfile.ZipFile(io.BytesIO(ipa)) as archive:
+              plists = [n for n in archive.namelist() if n.startswith('Payload/') and n.endswith('.app/Info.plist') and n.count('/') == 2]
+              assert len(plists) == 1, 'Invalid app bundle'
+              info = plistlib.loads(archive.read(plists[0]))
+          assert info['CFBundleIdentifier'] == 'com.huami.facet', 'Unexpected Bundle ID'
+          version = info['CFBundleShortVersionString']
+          assert release['tag_name'].lstrip('v') == version, 'Version mismatch'
+          data = json.loads(path.read_text(encoding='utf-8'))
+          app = data['apps'][0]
+          assert app['bundleIdentifier'] == 'com.huami.facet'
+          date = release['published_at']
+          notes = (release.get('body') or f'Facet {version}').strip()
+          if app['version'] == version:
+              notes = app.get('versionDescription') or notes
+          item = {'version': version, 'buildVersion': str(info['CFBundleVersion']), 'date': date, 'localizedDescription': notes, 'downloadURL': url, 'size': asset['size'], 'minOSVersion': info.get('MinimumOSVersion', '16.0'), 'sha256': digest}
+          app.update(version=version, versionDate=date, versionDescription=notes, downloadURL=url, size=asset['size'], versions=[item])
+          path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+          print(f'Validated Facet {version} ({asset["size"]} bytes)')
+          PY
+      - name: Commit source changes
+        run: |
+          if git diff --quiet -- altsource.json; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add altsource.json
+          git commit -m 'Update Facet release metadata'
+          git push

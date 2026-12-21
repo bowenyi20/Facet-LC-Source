@@ -1,0 +1,40 @@
+{
+  "name": "Facet · GitHub 原版",
+  "identifier": "com.facet.github.source.unofficial",
+  "sourceURL": "https://raw.githubusercontent.com/bowenyi20/Facet-LC-Source/main/altsource.json",
+  "subtitle": "Facet 原作者发布版本索引",
+  "description": "非官方安装源，仅指向 huami1314/Facet 的 GitHub Releases 中的原始 IPA，不修改或重新打包应用。",
+  "website": "https://github.com/huami1314/Facet",
+  "iconURL": "https://raw.githubusercontent.com/huami1314/Facet/v0.2.6/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+  "tintColor": "#3478F6",
+  "apps": [
+    {
+      "name": "Facet",
+      "bundleIdentifier": "com.huami.facet",
+      "developerName": "huami1314",
+      "subtitle": "iOS 钱包卡面与系统个性化工具",
+      "localizedDescription": "Facet 是开源的 iOS 个性化工具，支持钱包卡面、应用图标、状态栏和其他外观设置。",
+      "iconURL": "https://raw.githubusercontent.com/huami1314/Facet/v0.2.6/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+      "tintColor": "#3478F6",
+      "category": "utilities",
+      "version": "0.2.6",
+      "versionDate": "2026-12-20T17:15:54Z",
+      "versionDescription": "新增钱包卡面画廊、批量换卡、外观设置，并修复部分兼容性问题。",
+      "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.2.6/Facet_0.2.6.ipa",
+      "size": 2621336,
+      "versions": [
+        {
+          "version": "0.2.6",
+          "buildVersion": "1",
+          "date": "2026-12-20T17:15:54Z",
+          "localizedDescription": "新增钱包卡面画廊、批量换卡、外观设置，并修复部分兼容性问题。",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.2.6/Facet_0.2.6.ipa",
+          "size": 2621336,
+          "minOSVersion": "16.0",
+          "sha256": "fb7641b3f4991f6e57b71028038d2dbed7369de3f883cabe1bdca7362c3e0978"
+        }
+      ]
+    }
+  ],
+  "news": []
+}

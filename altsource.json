@@ -17,21 +17,21 @@
       "iconURL": "https://raw.githubusercontent.com/huami1314/Facet/v0.2.6/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
       "tintColor": "#3478F6",
       "category": "utilities",
-      "version": "0.2.6",
-      "versionDate": "2026-12-20T17:15:54Z",
-      "versionDescription": "新增钱包卡面画廊、批量换卡、外观设置，并修复部分兼容性问题。",
-      "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.2.6/Facet_0.2.6.ipa",
-      "size": 2621336,
+      "version": "0.4.0",
+      "versionDate": "2026-12-29T05:34:22Z",
+      "versionDescription": "English | [简体中文](https://github.com/huami1314/Facet/blob/v0.4.0/CHANGELOG_ZH-CN.md)\n\n## [0.4.0] - 2026-12-29\n\nSupports iOS/iPadOS 27.0–27.2.1.\n\n### Added\n\n- **Real App Icon** (Tools → Real App Icon): replace an app's actual Home Screen icon, with separate **light and dark** icons — set a dark icon even for apps that don't ship one. Automatic backup and one-tap restore. Apps that use the new iOS 26 layered icon are detected and flagged as possibly unsupported.\n- **WeType (微信输入法) Skin** (Tools → WeType Input Method Skin): recolor the keyboard and replace its key and toolbar icons, import `.zip` skin packs, separate light/dark configs, automatic backup and one-tap restore.\n- **System Font replacement**: replace the system font (iOS 27 compatible).\n- **SpringBoard tweaks**: status-bar time format, hide icon labels, Dock columns, Home Screen grid, grid App Switcher, upside-down mode and UIKit debug overlays, plus SpringBoard preferences / hidden settings.",
+      "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.0/Facet_0.4.0.ipa",
+      "size": 3953348,
       "versions": [
         {
-          "version": "0.2.6",
-          "buildVersion": "1",
-          "date": "2026-12-20T17:15:54Z",
-          "localizedDescription": "新增钱包卡面画廊、批量换卡、外观设置，并修复部分兼容性问题。",
-          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.2.6/Facet_0.2.6.ipa",
-          "size": 2621336,
+          "version": "0.4.0",
+          "buildVersion": "2",
+          "date": "2026-12-29T05:34:22Z",
+          "localizedDescription": "English | [简体中文](https://github.com/huami1314/Facet/blob/v0.4.0/CHANGELOG_ZH-CN.md)\n\n## [0.4.0] - 2026-12-29\n\nSupports iOS/iPadOS 27.0–27.2.1.\n\n### Added\n\n- **Real App Icon** (Tools → Real App Icon): replace an app's actual Home Screen icon, with separate **light and dark** icons — set a dark icon even for apps that don't ship one. Automatic backup and one-tap restore. Apps that use the new iOS 26 layered icon are detected and flagged as possibly unsupported.\n- **WeType (微信输入法) Skin** (Tools → WeType Input Method Skin): recolor the keyboard and replace its key and toolbar icons, import `.zip` skin packs, separate light/dark configs, automatic backup and one-tap restore.\n- **System Font replacement**: replace the system font (iOS 27 compatible).\n- **SpringBoard tweaks**: status-bar time format, hide icon labels, Dock columns, Home Screen grid, grid App Switcher, upside-down mode and UIKit debug overlays, plus SpringBoard preferences / hidden settings.",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.0/Facet_0.4.0.ipa",
+          "size": 3953348,
           "minOSVersion": "16.0",
-          "sha256": "fb7641b3f4991f6e57b71028038d2dbed7369de3f883cabe1bdca7362c3e0978"
+          "sha256": "66be9f6089d81142a23d8bd0b673756c37028f5e33d74e498b1f937f1589aa99"
         }
       ]
     }
